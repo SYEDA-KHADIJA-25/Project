@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge - Map Your Skills to Jobs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- SPLASH SCREEN -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <div class="logo-circle" style="width: 50px; height: 50px; font-size: 1.5rem;">SB</div>
+            <div class="logo-text" style="font-size: 2rem;">SkillBridge<span class="loading-dots"></span></div>
+        </div>
+    </div>
+
+    <!-- APP AUTH GATE — first screen for new visitors -->
+    <div id="appAuthGate" class="app-auth-gate">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <div class="logo-circle" style="width:40px;height:40px;font-size:0.9rem;">SB</div>
+                <div>
+                    <h2 class="auth-title">Welcome to SkillBridge</h2>
+                    <p class="auth-subtitle">Create an account or sign in to continue</p>
+                </div>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="loginTabBtn" onclick="switchAuthTab('login')">Sign In</button>
+                <button type="button" class="auth-tab" id="registerTabBtn" onclick="switchAuthTab('register')">Create Account</button>
+            </div>
+
+            <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+                <label class="auth-label" for="loginUsername">Username</label>
+                <input class="auth-input" type="text" id="loginUsername" required autocomplete="username" placeholder="Enter username">
+
+                <label class="auth-label" for="loginPassword">Password</label>
+                <input class="auth-input" type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter password">
+
+                <p id="loginError" class="auth-error" style="display:none;"></p>
+                <button type="submit" class="btn btn-primary auth-submit">Sign In</button>
+            </form>
+
+            <form id="registerForm" class="auth-form" style="display:none;" onsubmit="handleRegister(event)">
+                <label class="auth-label" for="regUsername">Username</label>
+                <input class="auth-input" type="text" id="regUsername" required autocomplete="username" placeholder="Choose a username" minlength="3">
+
+                <label class="auth-label" for="regEmail">Email</label>
+                <input class="auth-input" type="email" id="regEmail" required autocomplete="email" placeholder="you@example.com">
+
+                <label class="auth-label" for="regPassword">Password</label>
+                <input class="auth-input" type="password" id="regPassword" required autocomplete="new-password" placeholder="Min. 6 characters" minlength="6">
+
+                <label class="auth-label" for="regPasswordConfirm">Confirm Password</label>
+                <input class="auth-input" type="password" id="regPasswordConfirm" required autocomplete="new-password" placeholder="Re-enter password" minlength="6">
+
+                <p id="registerError" class="auth-error" style="display:none;"></p>
+                <button type="submit" class="btn btn-primary auth-submit">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- APP SHELL — only visible after login -->
+    <div id="appShell" class="app-shell" style="display:none;">
+
+    <!-- STICKY TOP NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo-circle">SB</div>
+                <div class="logo-text">SkillBridge</div>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <div class="nav-links" id="navLinks">
+                <div class="mobile-menu-header" style="justify-content: flex-end; margin-bottom: 1rem;">
+                    <button style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:#0B6E4F;" onclick="toggleMobileMenu()">✕</button>
+                </div>
+                <button class="nav-btn active" onclick="showSection('home')">Home</button>
+                <button class="nav-btn" onclick="showSection('dashboard')">Dashboard</button>
+                <button class="nav-btn" onclick="showSection('search')">Search</button>
+                <button class="nav-btn" onclick="showSection('coach')">Career Coach</button>
+                <button class="nav-btn" onclick="showSection('history')">History</button>
+                <button class="nav-btn" onclick="showSection('profile')">Profile</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT SECTIONS -->
+    <main>
+        <!-- HOME -->
+        <div id="home" class="section active">
+            <div class="hero">
+                <p class="hero-brand">SkillBridge</p>
+                <h1 class="hero-title">Map classroom skills to real careers</h1>
+                <p class="hero-subtitle">Search a skill, see industry demand, then prepare with resume coaching and mock interviews.</p>
+                <div class="hero-buttons">
+                    <button type="button" class="btn btn-primary" onclick="showSection('search')">Start searching</button>
+                    <button type="button" class="btn btn-outline" onclick="showSection('coach')">Open Career Coach</button>
+                </div>
+            </div>
+
+            <div class="home-features">
+                <div class="home-feature">
+                    <span class="home-feature-num">01</span>
+                    <h3 class="home-feature-title">Skill Search</h3>
+                    <p class="home-feature-desc">Connect what you are learning to tools, companies, and interview questions.</p>
+                </div>
+                <div class="home-feature">
+                    <span class="home-feature-num">02</span>
+                    <h3 class="home-feature-title">Career Coach</h3>
+                    <p class="home-feature-desc">Upload your resume for targeted feedback, skill gaps, and interview practice.</p>
+                </div>
+                <div class="home-feature">
+                    <span class="home-feature-num">03</span>
+                    <h3 class="home-feature-title">Track progress</h3>
+                    <p class="home-feature-desc">Keep saved skills and search history in one place as you prepare.</p>
+                </div>
+            </div>
+
+            <div id="how-it-works" class="how-it-works">
+                <div class="how-it-works-head">
+                    <h2 class="section-title">How it works</h2>
+                    <p class="how-it-works-sub">Three steps from coursework to career readiness</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span class="step-num">1</span>
+                        <h3 class="step-title">Enter a skill</h3>
+                        <p class="step-desc">Type something you are studying, like Python or SQL.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">2</span>
+                        <h3 class="step-title">See the market</h3>
+                        <p class="step-desc">Get industry use, tools to learn, and companies hiring.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">3</span>
+                        <h3 class="step-title">Practice with Coach</h3>
+                        <p class="step-desc">Upload your CV and run a focused mock interview.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="section">
+            <div class="dash-top">
+                <div>
+                    <h1 class="dash-page-title">Dashboard</h1>
+                    <p class="dash-page-sub">Welcome back, <span id="dashUserName">Student</span> · <span id="currentDate">—</span></p>
+                </div>
+                <button type="button" class="btn btn-primary btn-small" onclick="showSection('search')">Search a skill</button>
+            </div>
+
+            <div class="dash-stats">
+                <div class="dash-card">
+                    <div class="dash-card-label">Skills saved</div>
+                    <div class="dash-num" id="dashSkillsCount">0</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-card-label">Total searches</div>
+                    <div class="dash-num" id="dashSearchesCount">0</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-card-label">Searches today</div>
+                    <div class="dash-num" id="dashTodayCount">0</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-card-label">Resume</div>
+                    <div class="dash-num dash-num-sm" id="dashResumeStatus">Not uploaded</div>
+                </div>
+            </div>
+
+            <div class="dash-grid">
+                <div class="dash-panel">
+                    <div class="dash-panel-head">
+                        <h3 class="dash-panel-title">Recent activity</h3>
+                        <button type="button" class="btn btn-outline btn-small" onclick="showSection('history')">View all</button>
+                    </div>
+                    <div id="dashActivityList" class="dash-activity-list"></div>
+                    <div id="dashActivityEmpty" class="dash-empty" style="display:none;">
+                        No recent searches yet. Start with Skill Search to build your activity.
+                    </div>
+                </div>
+
+                <div class="dash-panel">
+                    <h3 class="dash-panel-title">Quick actions</h3>
+                    <div class="dash-actions">
+                        <button type="button" class="dash-action" onclick="showSection('search')">
+                            <span class="dash-action-title">Skill Search</span>
+                            <span class="dash-action-desc">Map coursework to jobs and tools</span>
+                        </button>
+                        <button type="button" class="dash-action" onclick="showSection('coach')">
+                            <span class="dash-action-title">Career Coach</span>
+                            <span class="dash-action-desc">Upload a resume and practice interviews</span>
+                        </button>
+                        <button type="button" class="dash-action" onclick="showSection('history')">
+                            <span class="dash-action-title">Search History</span>
+                            <span class="dash-action-desc">Review past skill lookups</span>
+                        </button>
+                        <button type="button" class="dash-action" onclick="showSection('profile')">
+                            <span class="dash-action-title">Profile</span>
+                            <span class="dash-action-desc">Account details and saved skills</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEARCH -->
+        <div id="search" class="section">
+            <div class="search-top">
+                <div>
+                    <h1 class="search-page-title">Skill Search</h1>
+                    <p class="search-page-sub">Map a skill to industry use, tools, jobs, and interview prep</p>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <div class="search-bar">
+                    <input type="text" id="skillSearchInput" class="search-input" placeholder="What skill are you learning?" onkeydown="if(event.key === 'Enter') performSearch()">
+                    <button type="button" class="btn btn-primary search-submit" onclick="performSearch()">Search</button>
+                </div>
+                <div class="search-chips">
+                    <span class="search-chips-label">Try</span>
+                    <button type="button" class="search-chip" onclick="fillAndSearch('Python')">Python</button>
+                    <button type="button" class="search-chip" onclick="fillAndSearch('SQL')">SQL</button>
+                    <button type="button" class="search-chip" onclick="fillAndSearch('React')">React</button>
+                    <button type="button" class="search-chip" onclick="fillAndSearch('Machine Learning')">Machine Learning</button>
+                    <button type="button" class="search-chip" onclick="fillAndSearch('Git')">Git</button>
+                    <button type="button" class="search-chip" onclick="fillAndSearch('Data Structures')">Data Structures</button>
+                </div>
+            </div>
+
+            <div id="searchSpinner" class="spinner"></div>
+
+            <div id="searchResultCard" class="result-card">
+                <div class="result-card-head">
+                    <h2 id="resTitle" class="result-title">Skill Name</h2>
+                </div>
+                <div class="result-grid">
+                    <div class="res-box">
+                        <h4 class="res-box-title">Industry use</h4>
+                        <p id="resIndustry" class="res-box-text">—</p>
+                    </div>
+                    <div class="res-box">
+                        <h4 class="res-box-title">Tools to learn</h4>
+                        <p id="resTools" class="res-box-text">—</p>
+                    </div>
+                    <div class="res-box">
+                        <h4 class="res-box-title">Job demand</h4>
+                        <p id="resCompanies" class="res-box-text">—</p>
+                    </div>
+                    <div class="res-box">
+                        <h4 class="res-box-title">Interview question</h4>
+                        <p id="resQuestion" class="res-box-text res-box-quote">—</p>
+                    </div>
+                </div>
+                <div class="res-box res-box-tip">
+                    <h4 class="res-box-title">Pro tip</h4>
+                    <p id="resTip" class="res-box-text">—</p>
+                </div>
+                <div class="res-actions">
+                    <button type="button" class="btn btn-primary btn-small" onclick="addCurrentToTable()">Add to My Skills</button>
+                    <button type="button" class="btn btn-outline btn-small" onclick="showFullResponse()">View full response</button>
+                </div>
+            </div>
+
+            <!-- FULL RESPONSE MODAL -->
+            <div id="fullResponseModal" class="modal-overlay" style="display:none;">
+                <div class="modal-card">
+                    <button type="button" class="modal-close" onclick="document.getElementById('fullResponseModal').style.display='none'">✕</button>
+                    <h3 class="modal-title">Full agent response</h3>
+                    <pre id="fullResponseText" class="modal-pre"></pre>
+                </div>
+            </div>
+
+            <div class="skills-panel">
+                <div class="skills-panel-head">
+                    <h3 class="skills-list-title">My skills</h3>
+                    <button type="button" class="btn btn-outline btn-small" onclick="addManualRow()">Add row</button>
+                </div>
+                <div class="skills-table-wrap">
+                    <table id="skillsTable" class="skills-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Skill</th>
+                                <th>Companies</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="skillsTableBody"></tbody>
+                    </table>
+                </div>
+                <div id="emptyTableMsg" class="skills-empty" style="display:none;">
+                    No skills saved yet. Search above and add results here.
+                </div>
+            </div>
+        </div>
+
+        <!-- CAREER COACH -->
+        <div id="coach" class="section">
+            <div class="coach-top">
+                <div>
+                    <h1 class="coach-page-title">Career Coach</h1>
+                    <p class="coach-page-sub">Chat with the coach on the left. Upload your resume on the right.</p>
+                </div>
+            </div>
+
+            <div class="coach-layout">
+                <!-- LEFT: Chat -->
+                <div class="chat-card">
+                    <div class="chat-header">
+                        <span class="chat-header-avatar">SB</span>
+                        <div class="chat-header-info">
+                            <h3>SkillBridge AI</h3>
+                            <span>Online · Career Coach & Interviewer</span>
+                        </div>
+                    </div>
+
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="chat-message coach">Hello! Upload your CV/Resume on the right, then pick a suggestion below or type your own question.</div>
+                        <div id="coachSuggestions" class="coach-suggestions">
+                            <button type="button" class="coach-suggestion" onclick="sendCoachQuickReply('Analyze my resume')">Analyze my resume</button>
+                            <button type="button" class="coach-suggestion" onclick="sendCoachQuickReply('Start Interview Mode')">Start Interview Mode</button>
+                            <button type="button" class="coach-suggestion" onclick="sendCoachQuickReply('What are my skill gaps?')">What are my skill gaps?</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="interview-toggle-bar">
+                            <span class="interview-toggle-label">Interview Mode</span>
+                            <label class="switch">
+                                <input type="checkbox" id="interviewModeToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="chat-input-row">
+                            <input type="text" id="coachChatInput" class="chat-input" placeholder="Type your message..." onkeydown="if(event.key === 'Enter') sendCoachMessage()">
+                            <button type="button" class="chat-send-btn" onclick="sendCoachMessage()">➔</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Resume upload -->
+                <aside class="resume-panel">
+                    <h3 class="resume-panel-title">Your Resume</h3>
+                    <p class="resume-panel-sub">Upload a PDF so the coach can analyze your background.</p>
+
+                    <input type="file" id="resumeUpload" accept=".pdf" style="display:none;" onchange="uploadResume()">
+
+                    <div class="resume-dropzone" id="resumeDropzone" onclick="document.getElementById('resumeUpload').click()">
+                        <div class="resume-dropzone-icon">PDF</div>
+                        <p class="resume-dropzone-title">Upload CV / Resume</p>
+                        <p class="resume-dropzone-hint">PDF only · click to browse</p>
+                    </div>
+
+                    <div id="resumeFileCard" class="resume-file-card" style="display:none;">
+                        <div class="resume-file-icon">PDF</div>
+                        <div class="resume-file-meta">
+                            <div id="resumeFileName" class="resume-file-name">resume.pdf</div>
+                            <div id="resumeFileMeta" class="resume-file-pages">—</div>
+                        </div>
+                        <button type="button" class="btn-delete" onclick="clearResumeUpload()" title="Remove">✕</button>
+                    </div>
+
+                    <p id="uploadStatus" class="resume-status"></p>
+
+                    <button type="button" id="analyzeResumeBtn" class="btn btn-primary btn-small resume-analyze-btn" style="display:none;" onclick="sendCoachQuickReply('Analyze my resume')">Analyze with Coach</button>
+
+                    <div class="resume-tips">
+                        <p class="resume-tips-title">Tips</p>
+                        <ul>
+                            <li>Use a text-based PDF (not a scan)</li>
+                            <li>Then ask the coach to analyze or interview you</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <!-- HISTORY -->
+        <div id="history" class="section">
+            <div class="history-top">
+                <div>
+                    <h1 class="history-page-title">Search History</h1>
+                    <p class="history-page-sub">Your past skill searches and results</p>
+                </div>
+                <button type="button" class="btn-clear" id="clearHistoryBtn" onclick="clearHistory()">Clear all</button>
+            </div>
+
+            <div class="history-summary">
+                <div class="history-summary-item">
+                    <span class="history-summary-num" id="historyTotalCount">0</span>
+                    <span class="history-summary-label">Total</span>
+                </div>
+                <div class="history-summary-item">
+                    <span class="history-summary-num" id="historyTodayCount">0</span>
+                    <span class="history-summary-label">Today</span>
+                </div>
+                <div class="history-summary-item">
+                    <span class="history-summary-num" id="historyWeekCount">0</span>
+                    <span class="history-summary-label">This week</span>
+                </div>
+            </div>
+
+            <div class="history-toolbar">
+                <div class="history-filters">
+                    <button type="button" class="filter-btn active" onclick="filterHistory('All', this)">All</button>
+                    <button type="button" class="filter-btn" onclick="filterHistory('Today', this)">Today</button>
+                    <button type="button" class="filter-btn" onclick="filterHistory('Week', this)">This week</button>
+                    <button type="button" class="filter-btn" onclick="filterHistory('Month', this)">This month</button>
+                </div>
+                <span class="history-showing" id="historyShowingLabel">Showing 0</span>
+            </div>
+
+            <div id="historyList" class="history-list"></div>
+
+            <div id="emptyHistoryMsg" class="history-empty" style="display:none;">
+                <div class="history-empty-icon">⌕</div>
+                <p class="history-empty-title">No searches yet</p>
+                <p class="history-empty-text">Search a skill to build your history.</p>
+                <button type="button" class="btn btn-primary btn-small" onclick="showSection('search')">Go to Search</button>
+            </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div id="profile" class="section">
+            <div id="profilePanel" class="profile-panel">
+                <div class="profile-top">
+                    <div>
+                        <h1 class="profile-page-title">Profile</h1>
+                        <p class="profile-page-sub">Your account and activity overview</p>
+                    </div>
+                    <button type="button" class="btn-text-danger" onclick="handleLogout()">Log out</button>
+                </div>
+
+                <div class="profile-layout-grid">
+                    <div class="profile-sidebar">
+                        <div class="profile-header-card">
+                            <div class="avatar" id="profileAvatar">SB</div>
+                            <div class="profile-meta-info">
+                                <div class="profile-name-row">
+                                    <div id="profileNameDisplay" class="profile-name">Username</div>
+                                    <input type="text" id="profileNameInput" class="profile-name-input" style="display:none;" maxlength="40">
+                                    <button type="button" id="profileEditBtn" class="btn btn-outline btn-small" onclick="toggleEditProfile()">Edit</button>
+                                    <button type="button" id="profileSaveBtn" class="btn btn-primary btn-small" style="display:none;" onclick="saveProfileData()">Save</button>
+                                    <button type="button" id="profileCancelBtn" class="btn btn-outline btn-small" style="display:none;" onclick="cancelEditProfile()">Cancel</button>
+                                </div>
+                                <p id="profileEmailDisplay" class="profile-email">email@example.com</p>
+                                <p class="profile-member">Member since <span id="profileMemberSince">—</span></p>
+                            </div>
+                        </div>
+
+                        <div class="profile-stats-grid-vertical">
+                            <div class="profile-stat">
+                                <div class="profile-stat-icon">📚</div>
+                                <div>
+                                    <div class="dash-num" id="profileSkillsCount">0</div>
+                                    <div class="dash-label">Skills saved</div>
+                                </div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-icon">🔍</div>
+                                <div>
+                                    <div class="dash-num" id="profileSearchesCount">0</div>
+                                    <div class="dash-label">Total searches</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-main-content">
+                        <div class="settings-section">
+                            <h3 class="activity-title">Account details</h3>
+                            <div class="settings-card">
+                                <div class="setting-row">
+                                    <span class="setting-label">Username</span>
+                                    <span id="profileUsernameReadonly" class="setting-value">—</span>
+                                </div>
+                                <div class="setting-row">
+                                    <span class="setting-label">Email</span>
+                                    <span id="profileEmailReadonly" class="setting-value">—</span>
+                                </div>
+                                <div class="setting-row">
+                                    <span class="setting-label">Password</span>
+                                    <span class="setting-value muted">••••••••</span>
+                                </div>
+                                <div class="setting-row">
+                                    <span class="setting-label">Dark mode</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="themeToggle" onchange="toggleTheme()">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <p class="profile-hint">Only your username can be changed. Email and password stay locked after signup.</p>
+                        </div>
+
+                        <div class="saved-skills-section">
+                            <h3 class="activity-title">Saved skills</h3>
+                            <div class="settings-card saved-skills-card">
+                                <div class="saved-skills-grid" id="profileSavedSkills"></div>
+                                <div id="emptySavedSkillsMsg" class="empty-skills-msg" style="display:none;">
+                                    No saved skills yet. Add some from Search.
+                                </div>
+                                <button type="button" class="btn btn-outline btn-small" style="margin-top:0.75rem;" onclick="showSection('search')">Add skills</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST NOTIFICATION -->
+        <div id="toast" class="toast">
+            <span>✅ Deleted successfully</span>
+            <button class="toast-close" onclick="closeToast()">✕</button>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="line1">SkillBridge &copy; 2026</div>
+        <div class="line2">Bridging classroom skills to career opportunities</div>
+    </footer>
+
+    <!-- SCROLL TO TOP -->
+    <button id="scrollTopBtn" class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆</button>
+
+    </div><!-- /appShell -->
+
+    <!-- ROUTING LOGIC -->
+    <script src="/static/script.js"></script>
+</body>
+</html>

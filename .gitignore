@@ -1,0 +1,29 @@
+# Environment variables — NEVER commit API keys
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# ADK internal files
+.adk/
+my_agent/.adk/
+
+# Scratch / temp files
+scratch/
+
+# Logs
+error_log.txt
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

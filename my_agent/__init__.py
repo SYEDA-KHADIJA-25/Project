@@ -1,3 +1,3 @@
-from .agent import syllabus_skill_mapper
+from .agent import root_agent
 
-__all__ = ["syllabus_skill_mapper"]
+__all__ = ["root_agent"]
